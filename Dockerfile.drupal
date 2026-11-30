@@ -8,7 +8,14 @@ RUN apt-get update \
 
 WORKDIR /opt/drupal
 
+# Core is raised in the same command as the modules. Composer blocks core
+# releases with open security advisories, and the base image's core is only as
+# new as the day its digest was built, so a digest older than the latest
+# security release otherwise fails the whole resolve. 11.4.14 is the fix for
+# SA-CORE-2026-017 and SA-CORE-2026-019 (installer RCE / access bypass).
 RUN composer require \
+      "drupal/core-recommended:^11.4.14" \
+      "drupal/core-composer-scaffold:^11.4.14" \
       "drupal/honeypot:^2.2" \
       "drupal/metatag:^2.2" \
       "drupal/simple_sitemap:^4.2.3" \

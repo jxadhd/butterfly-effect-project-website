@@ -76,15 +76,17 @@ final class VolunteerReviewForm extends AdminRecordFormBase {
   }
 
   public function submitForm(array &$form, FormStateInterface $form_state): void {
+    // PDO's pgsql driver binds PHP FALSE as '' (invalid for boolean columns),
+    // so booleans are passed as 'true'/'false' strings, as in the other forms.
     $accepted_value = match ($form_state->getValue('accepted')) {
-      'accepted' => TRUE,
-      'not_accepted' => FALSE,
+      'accepted' => 'true',
+      'not_accepted' => 'false',
       default => NULL,
     };
     $fields = [
       'accepted' => $accepted_value,
-      'contacted' => (bool) $form_state->getValue('contacted'),
-      'onboarded' => (bool) $form_state->getValue('onboarded'),
+      'contacted' => !empty($form_state->getValue('contacted')) ? 'true' : 'false',
+      'onboarded' => !empty($form_state->getValue('onboarded')) ? 'true' : 'false',
     ];
     try {
       $this->bfdb()->update('volunteers')

@@ -86,7 +86,8 @@ final class ChangeRequestReviewForm extends AdminRecordFormBase {
 
   public function submitForm(array &$form, FormStateInterface $form_state): void {
     $processed = (bool) $form_state->getValue('processed');
-    $fields = ['processed' => $processed];
+    // Bind as 'true'/'false': PDO pgsql sends PHP FALSE as '' (invalid boolean).
+    $fields = ['processed' => $processed ? 'true' : 'false'];
     if ($processed && empty($this->changeRequest->processed_at)) {
       $fields['processed_at'] = date('c');
     }

@@ -1,4 +1,4 @@
-FROM drupal@sha256:0e3f1001a265ccc3629a81b5889a2ecf61a0908152fbc0c772722965b7a81dae
+FROM drupal@sha256:56d9a87a6a92f119b82aa1022749fda2bc3178d2dc41092d8fad5cacc7681538
 
 RUN apt-get update \
     && apt-get install -y --no-install-recommends libgmp-dev \
